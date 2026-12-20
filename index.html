@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>UPI Sentinel | Payment Safety Check</title>
+  <style>
+    :root {
+      --bg:#0b1220; --panel:#121d30; --panel2:#18263d; --text:#eef4ff;
+      --muted:#9aabc4; --line:#293951; --blue:#62a5ff; --green:#39d6a0;
+      --yellow:#ffd166; --red:#ff6b78;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:radial-gradient(circle at 80% 0%,#1b3152 0,transparent 34%),var(--bg);
+      color:var(--text); min-height:100vh;
+    }
+    .wrap { width:min(940px,92%); margin:auto; padding:28px 0 48px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:.3px; font-size:20px; }
+    .logo { width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#62a5ff,#4b6dff);display:grid;place-items:center;font-size:22px; }
+    .tag { color:#b9c9e1;border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-size:11px; }
+    .hero { margin:26px 0 22px; }
+    .eyebrow { color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase; }
+    h1 { font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0 12px;letter-spacing:-1.5px; }
+    .hero p { color:var(--muted);line-height:1.65;max-width:650px;margin:0; }
+    .layout { display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start; }
+    .card { background:linear-gradient(180deg,rgba(24,38,61,.97),rgba(18,29,48,.97));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003; }
+    h2 { margin:0 0 6px;font-size:19px; }
+    .sub { color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px; }
+    label { display:block;font-size:13px;font-weight:700;margin:15px 0 7px;color:#dce7f8; }
+    input,textarea,select { width:100%;border:1px solid #344762;border-radius:11px;background:#0e192a;color:var(--text);padding:13px 14px;font:inherit;outline:none; }
+    input:focus,textarea:focus,select:focus { border-color:var(--blue);box-shadow:0 0 0 3px #62a5ff20; }
+    textarea { min-height:94px;resize:vertical; }
+    .hint { color:var(--muted);font-size:11px;margin-top:6px;line-height:1.45; }
+    button { border:0;border-radius:12px;background:linear-gradient(90deg,#438bff,#6a78ff);color:white;font-weight:800;font-size:14px;padding:14px 18px;width:100%;margin-top:19px;cursor:pointer; }
+    button:active { transform:scale(.99); }
+    .result { min-height:265px;display:flex;flex-direction:column;justify-content:center; }
+    .empty { text-align:center;color:var(--muted); }
+    .shield { font-size:42px;margin-bottom:10px; }
+    .score { font-size:54px;font-weight:850;letter-spacing:-2px;margin:8px 0; }
+    .risk { display:inline-block;align-self:center;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:900;letter-spacing:.8px; }
+    .low { color:var(--green);background:#39d6a01c;border:1px solid #39d6a055; }
+    .medium { color:var(--yellow);background:#ffd1661c;border:1px solid #ffd16655; }
+    .high { color:var(--red);background:#ff6b781c;border:1px solid #ff6b7855; }
+    .reasons { padding-left:19px;color:#d5e1f3;font-size:13px;line-height:1.7; }
+    .bar { height:8px;background:#0b1423;border-radius:99px;overflow:hidden;margin:12px 0 18px; }
+    .fill { height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s; }
+    .notice { margin-top:18px;padding:13px 14px;border:1px solid #344762;border-radius:12px;color:var(--muted);font-size:11px;line-height:1.55; }
+    .features { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px; }
+    .feature { background:#111c2d;border:1px solid var(--line);border-radius:14px;padding:15px; }
+    .feature b { display:block;font-size:13px;margin:7px 0 4px; }
+    .feature span { color:var(--muted);font-size:11px;line-height:1.45; }
+    footer { text-align:center;color:#71839d;font-size:11px;margin-top:25px; }
+    @media(max-width:700px) { .layout{grid-template-columns:1fr}.features{grid-template-columns:1fr}.card{padding:18px}.tag{display:none} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><div class="logo">🛡</div> UPI SENTINEL</div>
+      <div class="tag">STUDENT PROTOTYPE · DEMO MODE</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Pause. Check. Pay safely.</div>
+      <h1>A smarter pause before<br>your next payment.</h1>
+      <p>Review a payment request for common warning signs. Sentinel explains the signals it detects so users can make a more informed decision.</p>
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <h2>Check a payment request</h2>
+        <p class="sub">Enter sample details below. Do not enter real bank credentials, OTPs or private financial information.</p>
+        <form id="checkForm">
+          <label for="upi">Recipient UPI ID</label>
+          <input id="upi" type="text" placeholder="example@upi" autocomplete="off">
+          <div class="hint">Demo check only. This prototype does not verify UPI IDs with a bank or payment network.</div>
+
+          <label for="amount">Payment amount (₹)</label>
+          <input id="amount" type="number" min="1" max="10000000" placeholder="e.g. 2500" required>
+
+          <label for="message">Payment message / request text</label>
+          <textarea id="message" placeholder="Paste a suspicious payment message here (remove personal details first)"></textarea>
+
+          <label for="recipient">Have you paid this recipient before?</label>
+          <select id="recipient">
+            <option value="unknown">I'm not sure</option>
+            <option value="new">No, this is a new recipient</option>
+            <option value="known">Yes, I have paid before</option>
+          </select>
+          <button type="submit">Analyse risk signals →</button>
+        </form>
+      </div>
+
+      <div class="card result" id="result" aria-live="polite">
+        <div class="empty">
+          <div class="shield">🔎</div>
+          <h2>Your safety report will appear here</h2>
+          <p class="sub">Complete the form to see a demo risk assessment and the reasons behind it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature"><div>⚠️</div><b>Warning signals</b><span>Highlights suspicious wording and unusual payment patterns.</span></div>
+      <div class="feature"><div>📊</div><b>Risk explanation</b><span>Shows which input signals influenced the demo score.</span></div>
+      <div class="feature"><div>🔐</div><b>Privacy first</b><span>Runs locally in your browser; it does not send form data to a server.</span></div>
+    </section>
+
+    <div class="notice"><b>Important:</b> This is an educational front-end prototype using simple rule-based heuristics, not a validated fraud detector. A low score does not mean a payment is safe. Always verify the recipient independently. Never share your UPI PIN or OTP, and remember that receiving money does not require entering your UPI PIN.</div>
+    <footer>UPI SENTINEL · Prototype v1.0 · Built for learning and safer digital payments</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('checkForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const upi = document.getElementById('upi').value.trim();
+      const amount = Number(document.getElementById('amount').value);
+      const message = document.getElementById('message').value.trim().toLowerCase();
+      const recipient = document.getElementById('recipient').value;
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        alert('Please enter a valid payment amount.');
+        return;
+      }
+
+      let score = 5;
+      const reasons = [];
+      const add = (points, reason) => { score += points; reasons.push(reason); };
+
+      if (!upi) add(8, 'Recipient UPI ID was not provided, so recipient details cannot be reviewed.');
+      else if (!/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(upi)) add(12, 'The UPI ID format looks unusual. Verify it in your payment app.');
+      else reasons.push('The entered UPI ID matches a basic format check only; ownership is not verified.');
+
+      if (amount >= 25000) add(12, 'The amount is relatively high for this demo and deserves extra verification.');
+      else if (amount >= 10000) add(6, 'The amount is substantial; double-check the recipient and purpose.');
+
+      if (recipient === 'new') add(15, 'This is a new recipient. Independently verify their identity before paying.');
+      if (recipient === 'unknown') add(5, 'You are unsure whether you have paid this recipient before.');
+
+      const flags = [
+        { words: ['urgent', 'immediately', 'right now', 'act fast'], points: 12, label: 'The message uses urgency or pressure language.' },
+        { words: ['otp', 'one time password'], points: 25, label: 'The message mentions an OTP. Never share an OTP with anyone.' },
+        { words: ['upi pin', 'pin to receive', 'enter pin to receive'], points: 25, label: 'The message suggests entering a UPI PIN to receive money. Receiving money does not require your UPI PIN.' },
+        { words: ['reward', 'prize', 'cashback', 'lottery', 'won'], points: 10, label: 'The message mentions a reward or prize. Verify unexpected offers independently.' },
+        { words: ['click link', 'open link', 'http://', 'https://'], points: 12, label: 'The message contains a link or asks you to open one. Avoid unknown payment links.' },
+        { words: ['blocked account', 'account suspended', 'kyc expired'], points: 15, label: 'The message uses an account-blocking or KYC threat. Contact your bank through official channels.' }
+      ];
+
+      flags.forEach(flag => {
+        if (flag.words.some(word => message.includes(word))) add(flag.points, flag.label);
+      });
+
+      score = Math.min(95, score);
+      const level = score >= 45 ? 'HIGH' : score >= 22 ? 'MEDIUM' : 'LOW';
+      const cls = level.toLowerCase();
+      const color = level === 'HIGH' ? '#ff6b78' : level === 'MEDIUM' ? '#ffd166' : '#39d6a0';
+      const advice = level === 'HIGH'
+        ? 'Pause. Do not pay or open links until you independently verify the request with the person or organisation using a trusted contact method.'
+        : level === 'MEDIUM'
+        ? 'Double-check the recipient, amount and purpose through a separate trusted channel before proceeding.'
+        : 'Only basic warning signs were checked. Verify the recipient and payment purpose yourself before paying.';
+
+      result.innerHTML = `
+        <div style="text-align:center">
+          <div style="font-size:30px">🛡️</div>
+          <div class="eyebrow" style="margin-top:8px">Demo risk assessment</div>
+          <div class="score" style="color:${color}">${score}<span style="font-size:17px;color:#9aabc4">/100</span></div>
+          <span class="risk ${cls}">${level} RISK INDICATORS</span>
+          <div class="bar"><div class="fill" style="width:${score}%;background:${color}"></div></div>
+        </div>
+        <h2>Why this result?</h2>
+        <ul class="reasons">${reasons.map(reason => `<li>${escapeHTML(reason)}</li>`).join('')}</ul>
+        <div class="notice" style="border-color:${color}55"><b style="color:${color}">Suggested next step</b><br>${escapeHTML(advice)}</div>
+        <p class="hint" style="margin-top:13px">This score is generated by simple demo rules, not machine learning or a live bank/fraud database.</p>
+      `;
+    });
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, char => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      }[char]));
+    }
+  </script>
+</body>
+</html>
